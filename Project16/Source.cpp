@@ -35,6 +35,7 @@ class Elephant : public Animal
 {
 	string mainland;
 public:
+	Elephant(){}
 	Elephant(string t, int a, double w, string f, string m) :Animal(t, a, w, f) {
 		mainland = m;
 	}
@@ -58,6 +59,7 @@ class Penguen : public Animal
 {
 	string mainland;
 public:
+	Penguen(){}
 	Penguen(string t, int a, double w, string f, string m) :Animal(t, a, w, f) {
 		mainland = m;
 	}
@@ -81,6 +83,7 @@ class Shark : public Animal
 {
 	int BiteForce;
 public:
+	Shark() { BiteForce = 0; }
 	Shark(string t, int a, double w, string f, int Bi) :Animal(t, a, w, f) {
 		BiteForce = Bi;
 	}
@@ -104,6 +107,7 @@ class Parrot : public Animal
 {
 	bool speaking;
 public:
+	Parrot() {}
 	Parrot(string t, int a, double w, string f, bool s) :Animal(t, a, w, f) {
 		speaking = s;
 	}
@@ -126,20 +130,36 @@ public:
 
 int main()
 {
-	Elephant obj1("Elephant", 20, 300.000, "Herbivorous", "India");
-	obj1.Print();
-	obj1.Eat();
-	obj1.Move();
-	Penguen obj2("Penguen", 5, 40, "carnivorous", "Antarctica");
-	obj2.Print();
-	obj2.Eat();
-	obj2.Move();
-	Shark obj3("Shark", 10, 170, "carnivorous", 200);
-	obj3.Print();
-	obj3.Eat();
-	obj3.Move();
-	Parrot obj4("Parrot", 4, 10, "Herbivorous", true);
-	obj4.Print();
-	obj4.Eat();
-	obj4.Move();
+	Animal* animal = nullptr;
+
+	int choice = 0;
+
+	cout << "1. Elephant " << endl;
+	cout << "2. Penguen " << endl;
+	cout << "3. Shark " << endl;
+	cout << "4. Parrot " << endl;
+	cout << "Make your choice: ";
+
+	cin >> choice;
+
+	switch (choice)
+	{
+	case 1:
+		animal = new Elephant;
+		break;
+	case 2:
+		animal = new Penguen;
+		break;
+	case 3:
+		animal = new Shark;
+		break;
+	case 4:
+		animal = new Parrot;
+		break;
+	}
+	animal->Eat();
+	animal->Move();
+	animal->Print();
+
+	delete animal;
 }
